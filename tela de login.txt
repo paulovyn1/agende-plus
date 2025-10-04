@@ -1,0 +1,241 @@
+{
+  "name": "LoginPage",
+  "type": "page",
+  "layout": {
+    "direction": "row",
+    "justifyContent": "space-between",
+    "alignItems": "center",
+    "background": {
+      "type": "gradient",
+      "colors": ["#EDEBFE", "#F8E8FF", "#E3EAFE"]
+    },
+    "padding": "60px 100px",
+    "height": "100vh"
+  },
+  "children": [
+    {
+      "type": "column",
+      "name": "leftSection",
+      "width": "50%",
+      "alignItems": "flex-start",
+      "children": [
+        {
+          "type": "text",
+          "value": "Olá, seja bem-vinda",
+          "style": {
+            "fontFamily": "Poppins",
+            "fontWeight": "700",
+            "fontSize": "48px",
+            "color": "#3E3A57",
+            "marginBottom": "40px"
+          }
+        },
+        {
+          "type": "image",
+          "name": "character3D",
+          "src": "https://cdn.builder.io/api/v1/image/assets/personagem-3d-login.png",
+          "style": {
+            "maxWidth": "400px",
+            "marginTop": "20px"
+          }
+        }
+      ]
+    },
+    {
+      "type": "column",
+      "name": "rightSection",
+      "width": "45%",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "children": [
+        {
+          "type": "container",
+          "name": "loginCard",
+          "style": {
+            "backgroundColor": "#FFFFFF",
+            "borderRadius": "16px",
+            "padding": "40px",
+            "boxShadow": "0px 4px 20px rgba(0,0,0,0.05)",
+            "width": "100%",
+            "maxWidth": "420px"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "agende +",
+              "style": {
+                "fontFamily": "Poppins",
+                "fontWeight": "400",
+                "fontSize": "20px",
+                "color": "#3E3A57",
+                "textAlign": "center",
+                "marginBottom": "30px"
+              }
+            },
+            {
+              "type": "input",
+              "name": "emailInput",
+              "placeholder": "Insira seu email",
+              "inputType": "email",
+              "iconRight": "x-circle",
+              "style": {
+                "backgroundColor": "#F8FAFC",
+                "borderRadius": "10px",
+                "padding": "14px 18px",
+                "marginBottom": "15px",
+                "fontSize": "14px"
+              }
+            },
+            {
+              "type": "input",
+              "name": "passwordInput",
+              "placeholder": "Insira sua senha",
+              "inputType": "password",
+              "iconRight": "eye",
+              "style": {
+                "backgroundColor": "#F8FAFC",
+                "borderRadius": "10px",
+                "padding": "14px 18px",
+                "marginBottom": "8px",
+                "fontSize": "14px"
+              }
+            },
+            {
+              "type": "text",
+              "value": "Esqueceu sua senha?",
+              "style": {
+                "fontSize": "12px",
+                "color": "#9CA3AF",
+                "textAlign": "right",
+                "marginBottom": "25px",
+                "cursor": "pointer"
+              },
+              "onClick": {
+                "action": "navigate",
+                "to": "/reset-password"
+              }
+            },
+            {
+              "type": "button",
+              "name": "loginButton",
+              "label": "Entrar",
+              "style": {
+                "backgroundColor": "#3A5BFF",
+                "color": "#FFFFFF",
+                "fontWeight": "600",
+                "borderRadius": "10px",
+                "padding": "14px 0",
+                "width": "100%",
+                "boxShadow": "0px 3px 10px rgba(58,91,255,0.3)",
+                "marginBottom": "25px"
+              },
+              "onClick": {
+                "action": "authenticate",
+                "provider": "email",
+                "emailField": "emailInput",
+                "passwordField": "passwordInput",
+                "onSuccess": {
+                  "action": "navigate",
+                  "to": "/dashboard"
+                },
+                "onError": {
+                  "action": "showAlert",
+                  "message": "Email ou senha incorretos."
+                }
+              }
+            },
+            {
+              "type": "text",
+              "value": "Ou continue com",
+              "style": {
+                "fontSize": "12px",
+                "color": "#9CA3AF",
+                "textAlign": "center",
+                "marginBottom": "15px"
+              }
+            },
+            {
+              "type": "row",
+              "justifyContent": "space-between",
+              "children": [
+                {
+                  "type": "button",
+                  "name": "googleLogin",
+                  "icon": "google",
+                  "style": {
+                    "backgroundColor": "#FFFFFF",
+                    "border": "1px solid #E5E7EB",
+                    "borderRadius": "10px",
+                    "width": "90px",
+                    "height": "45px"
+                  },
+                  "onClick": {
+                    "action": "authenticate",
+                    "provider": "google"
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "appleLogin",
+                  "icon": "apple",
+                  "style": {
+                    "backgroundColor": "#FFFFFF",
+                    "border": "1px solid #E5E7EB",
+                    "borderRadius": "10px",
+                    "width": "90px",
+                    "height": "45px"
+                  },
+                  "onClick": {
+                    "action": "authenticate",
+                    "provider": "apple"
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "facebookLogin",
+                  "icon": "facebook",
+                  "style": {
+                    "backgroundColor": "#1877F2",
+                    "borderRadius": "10px",
+                    "width": "90px",
+                    "height": "45px",
+                    "color": "#FFFFFF"
+                  },
+                  "onClick": {
+                    "action": "authenticate",
+                    "provider": "facebook"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "Não possui uma conta? ",
+              "style": {
+                "fontSize": "13px",
+                "color": "#6B7280",
+                "textAlign": "center",
+                "marginTop": "30px"
+              }
+            },
+            {
+              "type": "text",
+              "value": "Registre aqui",
+              "style": {
+                "fontSize": "13px",
+                "color": "#3A5BFF",
+                "textAlign": "center",
+                "cursor": "pointer",
+                "marginTop": "-8px"
+              },
+              "onClick": {
+                "action": "navigate",
+                "to": "/signup"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
